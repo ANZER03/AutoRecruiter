@@ -45,7 +45,7 @@ public class Admin_interface extends JFrame {
 	 */
 	public Admin_interface() {
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 687, 320);
+		setBounds(100, 100, 874, 320);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		 FlatIntelliJLaf.install();
@@ -135,7 +135,7 @@ public class Admin_interface extends JFrame {
 
 		JLabel nb_users = new JLabel("");
 		nb_users.setFont(new Font("Tahoma", Font.BOLD, 16));
-		nb_users.setBounds(90, 239, 46, 14);
+		nb_users.setBounds(66, 239, 92, 14);
 		contentPane.add(nb_users);
 
 		JLabel nb_Admin = new JLabel("");
@@ -145,8 +145,31 @@ public class Admin_interface extends JFrame {
 
 		JLabel nb_entreprise = new JLabel("");
 		nb_entreprise.setFont(new Font("Tahoma", Font.BOLD, 16));
-		nb_entreprise.setBounds(547, 239, 46, 14);
+		nb_entreprise.setBounds(515, 239, 110, 14);
 		contentPane.add(nb_entreprise);
+		
+		JButton btn_SCRAPER = new JButton("");
+		btn_SCRAPER.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				
+				Scrapin_interface frame = new Scrapin_interface();
+				frame.setVisible(true);
+			}
+		});
+		btn_SCRAPER.setIcon(new ImageIcon(Admin_interface.class.getResource("/stageapp/images/data-mining.png")));
+		btn_SCRAPER.setOpaque(false);
+		btn_SCRAPER.setFocusPainted(false);
+		btn_SCRAPER.setContentAreaFilled(false);
+		btn_SCRAPER.setBorderPainted(false);
+		btn_SCRAPER.setBackground((Color) null);
+		btn_SCRAPER.setBounds(707, 78, 141, 129);
+		contentPane.add(btn_SCRAPER);
+		
+		JLabel lblScraping = new JLabel("Scraping");
+		lblScraping.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblScraping.setBounds(738, 49, 78, 22);
+		contentPane.add(lblScraping);
 
 		try (Connection connection = DatabaseConnection.getInstance().getConnection()) {
 			String query1 = "SELECT COUNT(*) AS count1 FROM compte";

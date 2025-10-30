@@ -1,0 +1,40 @@
+# IDE directories and project files
+/.classpath
+/.project
+/.settings/
+/.idea/
+/.vscode/
+*.iml
+
+# VS Code workspace
+.vs/
+
+# Build output
+target/
+bin/
+out/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Compiled classes
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Environment files
+.env
+
+# Misc
+*.swp
+*~
+
+# Git
+.git/

@@ -100,7 +100,9 @@ public class EmailManagementApp {
                         @Override
                         public void run() {
                             try {
-                                new PostulationInterface(finalEmail).setVisible(true);
+                              //  new PostulationInterface(finalEmail).setVisible(true);
+                                new post(finalEmail).setVisible(true);
+
                                 EmailManagementApp.this.dispose();
                             } catch (Exception e) {
                                 e.printStackTrace();

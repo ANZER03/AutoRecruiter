@@ -8,6 +8,8 @@ import java.awt.event.ActionListener;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import com.formdev.flatlaf.FlatIntelliJLaf;
+
 
 public class AdminInterface extends JFrame {
     private JTextField emailField;
@@ -19,10 +21,11 @@ public class AdminInterface extends JFrame {
 
     public AdminInterface() throws SQLException {
     	
-    	
+		 
+
         // Set up the frame
         setTitle("Admin Interface");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(400, 300);
         setLocationRelativeTo(null);
 
@@ -135,6 +138,8 @@ public class AdminInterface extends JFrame {
 
         // Show the frame
         setVisible(true);
+        
+        FlatIntelliJLaf.install();
     }
 
     private void deleteAdmin() {

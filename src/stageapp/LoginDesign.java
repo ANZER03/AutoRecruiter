@@ -29,6 +29,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.awt.event.ActionEvent;
+import com.formdev.flatlaf.FlatIntelliJLaf;
+
+
 
 public class LoginDesign extends JFrame implements ActionListener {
 
@@ -64,6 +67,10 @@ public class LoginDesign extends JFrame implements ActionListener {
 	 * Create the frame.
 	 */
 	public LoginDesign() {
+		
+		
+		 FlatIntelliJLaf.install();
+
 		setBackground(Color.WHITE);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 729, 476);
@@ -191,6 +198,7 @@ public class LoginDesign extends JFrame implements ActionListener {
 	            	dispose();
 	            	Admin_interface admin = new Admin_interface();
 	            	admin.setVisible(true);
+	            	return;
 	            } 
 
 	            // Fermer les ressources
@@ -229,17 +237,12 @@ public class LoginDesign extends JFrame implements ActionListener {
 	                JOptionPane.showMessageDialog(this, "Login successful");
 	                dispose();
 
-	                PostulationInterface frame = new PostulationInterface(email);
+	              //  PostulationInterface frame = new PostulationInterface(email);
+	              //  frame.setVisible(true);
+	                
+	                post frame = new post(email);
 	                frame.setVisible(true);
 
-	                Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-	                    // Code to execute on application shutdown
-	                    System.out.println("The application is closing. Executing shutdown code...");
-
-	                    if (!frame.emailsAEnvoyerTextField.getText().equals(frame.entreprisesTrouveesTextField.getText())) {
-						    frame.enregistrerInformations();
-						}
-	                }));
 
 				} else {
 

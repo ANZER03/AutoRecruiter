@@ -23,11 +23,12 @@ public class Mail {
 
 	public static void main(String args[]) throws AddressException, MessagingException, IOException {
 		
+
 	}
 
 	void sendEmail(String user, String password) throws MessagingException {
 		String fromUser = user;
-		String fromUserPassword = password; // 
+		String fromUserPassword = password; //
 
 		String emailHost = "smtp.gmail.com";
 		Transport transport = newSession.getTransport("smtp");
@@ -37,151 +38,6 @@ public class Mail {
 		System.out.println("Email successfully sent!!!");
 	}
 
-	MimeMessage draftEmailsans_att(String Subject, String Body, List<String> emails)
-			throws AddressException, MessagingException, IOException {
-		
-
-		List<String> emailReceipients1 = new ArrayList<>();
-
-		emailReceipients1.addAll(emails);
-
-		String emailSubject = Subject;
-		String emailBody = Body;
-		mimeMessage = new MimeMessage(newSession);
-
-		for (String element : emailReceipients1) {
-			mimeMessage.addRecipient(Message.RecipientType.TO, new InternetAddress(element));
-		}
-
-		mimeMessage.setSubject(emailSubject);
-
-		MimeMultipart multiPart = new MimeMultipart();
-
-		MimeBodyPart messageBodyPart = new MimeBodyPart();
-		messageBodyPart.setText(emailBody);
-
-		multiPart.addBodyPart(messageBodyPart);
-		mimeMessage.setContent(multiPart);
-
-		return mimeMessage;
-	}
-
-	MimeMessage draftEmailsans_att1(String Subject, String Body, String email)
-			throws AddressException, MessagingException, IOException {
-		
-
-		List<String> emailReceipients1 = new ArrayList<>();
-
-		emailReceipients1.add(email);
-
-		
-		String emailSubject = Subject;
-		String emailBody = Body;
-		mimeMessage = new MimeMessage(newSession);
-
-		for (String element : emailReceipients1) {
-			mimeMessage.addRecipient(Message.RecipientType.TO, new InternetAddress(element));
-		}
-
-		mimeMessage.setSubject(emailSubject);
-
-		MimeMultipart multiPart = new MimeMultipart();
-
-		MimeBodyPart messageBodyPart = new MimeBodyPart();
-		messageBodyPart.setText(emailBody);
-
-		multiPart.addBodyPart(messageBodyPart);
-		mimeMessage.setContent(multiPart);
-
-		return mimeMessage;
-	}
-
-	MimeMessage draftEmail(String f1, String f2, String Subject, String Body, List<String> emails)
-			throws AddressException, MessagingException, IOException {
-		
-
-		List<String> emailReceipients1 = new ArrayList<>();
-
-		emailReceipients1.addAll(emails);
-
-		
-		String b = "";
-		String emailSubject = Subject;
-		String emailBody = Body;
-		mimeMessage = new MimeMessage(newSession);
-
-		for (String element : emailReceipients1) {
-			mimeMessage.addRecipient(Message.RecipientType.TO, new InternetAddress(element));
-		}
-
-		mimeMessage.setSubject(emailSubject);
-
-		MimeMultipart multiPart = new MimeMultipart();
-
-		MimeBodyPart messageBodyPart = new MimeBodyPart();
-		messageBodyPart.setText(emailBody);
-
-		File f = new File(f1);
-
-		if (f.exists()) {
-			MimeBodyPart attachmentBodyPart = new MimeBodyPart();
-			attachmentBodyPart.attachFile(f);
-			multiPart.addBodyPart(attachmentBodyPart);
-		}
-
-		File k = new File(f2);
-		if (k.exists()) {
-			MimeBodyPart attachmentBodyPart2 = new MimeBodyPart();
-			attachmentBodyPart2.attachFile(k);
-			multiPart.addBodyPart(attachmentBodyPart2);
-		}
-
-		multiPart.addBodyPart(messageBodyPart);
-		mimeMessage.setContent(multiPart);
-
-		return mimeMessage;
-	}
-
-	MimeMessage draftEmail1(File[] f1, String Subject, String Body, List<String> emails)
-			throws AddressException, MessagingException, IOException {
-
-		List<String> emailReceipients1 = new ArrayList<>();
-
-		emailReceipients1.addAll(emails);
-
-		String b = "";// C:\\Users\\UTENTE\\Desktop\\send.txt
-		String emailSubject = Subject;
-		String emailBody = Body;
-		mimeMessage = new MimeMessage(newSession);
-
-		for (String element : emailReceipients1) {
-			mimeMessage.addRecipient(Message.RecipientType.TO, new InternetAddress(element));
-		}
-
-		mimeMessage.setSubject(emailSubject);
-
-		MimeMultipart multiPart = new MimeMultipart();
-
-		MimeBodyPart messageBodyPart = new MimeBodyPart();
-		messageBodyPart.setText(emailBody);
-
-		if (f1 != null) {
-			for (File f : f1) {
-
-				MimeBodyPart attachmentBodyPart = new MimeBodyPart();
-				File file = new File(f.getAbsolutePath());
-				attachmentBodyPart.attachFile(file);
-				multiPart.addBodyPart(attachmentBodyPart);
-
-			}
-		}
-
-		multiPart.addBodyPart(messageBodyPart);
-		mimeMessage.setContent(multiPart);
-
-		return mimeMessage;
-	}
-
 	MimeMessage draftEmail2(String f1, String Subject, String Body, String emails)
 			throws AddressException, MessagingException, IOException {
 
@@ -189,7 +45,6 @@ public class Mail {
 
 		emailReceipients1.add(emails);
 
-		
 		String b = "";// C:\\Users\\UTENTE\\Desktop\\send.txt
 		String emailSubject = Subject;
 		String emailBody = Body;

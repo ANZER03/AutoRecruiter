@@ -245,7 +245,9 @@ package stageapp;
 	                        public void run() {
 	                            try {
 	                                dispose();
-	                                new PostulationInterface(finalEmail).setVisible(true);
+	                               // new PostulationInterface(finalEmail).setVisible(true);
+	                                new post(finalEmail).setVisible(true);
+
 	                            } catch (Exception e) {
 	                                e.printStackTrace();
 	                            }
@@ -291,7 +293,9 @@ package stageapp;
 	                        @Override
 	                        public void run() {
 	                            try {
-	                                new PostulationInterface(finalEmail).setVisible(true);
+	                           //     new PostulationInterface(finalEmail).setVisible(true);
+	                                new post(finalEmail).setVisible(true);
+
 	                            } catch (Exception e) {
 	                                e.printStackTrace();
 	                            }

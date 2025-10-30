@@ -314,6 +314,23 @@ public class user_admin extends JFrame {
 		lblNewLabel_1.setIcon(new ImageIcon(user_admin.class.getResource("/stageapp/images/bouton-de-compte-rond-avec-lutilisateur-a-linterieur (2).png")));
 		lblNewLabel_1.setBounds(524, 108, 128, 134);
 		contentPane.add(lblNewLabel_1);
+		
+		JButton btnNewButton = new JButton("");
+		btnNewButton.setBackground(null); // Set the background to null
+		btnNewButton.setOpaque(false); // Set opaque to false
+		btnNewButton.setContentAreaFilled(false);
+		btnNewButton.setBorderPainted(false); // Remove the border
+		btnNewButton.setFocusPainted(false);
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				email_admin frame = new email_admin(id);
+				frame.setVisible(true);
+			}
+		});
+		btnNewButton.setIcon(new ImageIcon(user_admin.class.getResource("/stageapp/images/email (1).png")));
+		btnNewButton.setBounds(472, 41, 24, 26);
+		contentPane.add(btnNewButton);
 	}
 
 	public void afficher_informations_de_compte(String selectedCompte) {

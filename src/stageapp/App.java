@@ -27,7 +27,7 @@ public class App {
 
     public App(String emailClient) {
         mainFrame = new JFrame("Application de recherche d'entreprises");
-        mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mainFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         mainFrame.setLayout(new BorderLayout());
 
         this.emailClient = emailClient;
